@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Modération | Discover Comoros</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <style>
+    body { background: var(--sand); padding-top: 0; }
+    .adm-bar { background: var(--green-deep); color: #fff; padding: 1rem 0; }
+    .adm-card { background: #fff; border-radius: 16px; padding: 1.2rem 1.4rem; box-shadow: var(--shadow); margin-bottom: 1rem; }
+    .adm-card img { max-width: 160px; border-radius: 10px; margin-top: .6rem; display: block; }
+    .adm-meta { color: var(--muted); font-size: .85rem; }
+    .adm-msg { white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <div class="adm-bar"><div class="container"><strong class="brand-text">Discover Comoros</strong> — Modération</div></div>
+  <main class="container py-4">
+    <form id="login" class="adm-card row g-3 align-items-end">
+      <div class="col-md-4"><label class="field"><span>Identifiant</span><input name="user" autocomplete="username" required></label></div>
+      <div class="col-md-4"><label class="field"><span>Mot de passe</span><input name="pass" type="password" autocomplete="current-password" required></label></div>
+      <div class="col-md-4"><button class="btn btn-gold" type="submit">Se connecter</button></div>
+      <p class="form-status m-0" id="loginStatus" role="status"></p>
+    </form>
+    <div id="panel" hidden>
+      <ul class="nav nav-pills mb-3" id="tabs">
+        <li class="nav-item"><button class="nav-link active" data-tab="PENDING" type="button">Témoignages à valider</button></li>
+        <li class="nav-item"><button class="nav-link" data-tab="APPROVED" type="button">Publiés</button></li>
+        <li class="nav-item"><button class="nav-link" data-tab="REJECTED" type="button">Refusés</button></li>
+        <li class="nav-item"><button class="nav-link" data-tab="MESSAGES" type="button">Messages de contact</button></li>
+      </ul>
+      <div id="list"></div>
+    </div>
+  </main>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

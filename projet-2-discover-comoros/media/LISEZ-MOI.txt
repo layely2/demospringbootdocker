@@ -1,0 +1,5 @@
+Déposez ici vos photos et vidéos RÉELLES des Comores (voir README.md, section « Médias »).
+Nom du fichier = clé du contenu, par exemple : hero.jpg, nature-beaches.jpg, island-anjouan.jpg, dish-pilao.jpg
+Crédit et licence (obligatoire) : un fichier texte du même nom, ex. nature-beaches.txt, dont la première ligne
+indique l'auteur et la licence, par exemple : Photo : Prénom Nom, CC BY-SA 4.0.
+Les fichiers de ce dossier ne sont jamais publiés tant que vous ne les avez pas placés ici.

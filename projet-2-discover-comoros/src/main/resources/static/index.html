@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discover Comoros | Découvrir l’Union des Comores</title>
+  <meta name="description" content="Découvrez les Comores : quatre îles, un volcan, des lagons turquoise, une culture vivante et une hospitalité légendaire. Nature, patrimoine, gastronomie, histoire et voyages.">
+  <meta name="theme-color" content="#0b3d2e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Discover Comoros">
+  <meta property="og:title" content="Discover Comoros | Découvrir l’Union des Comores">
+  <meta property="og:description" content="Quatre îles, un volcan, des lagons turquoise, une culture vivante et une hospitalité légendaire.">
+  <meta property="og:image" content="/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/vendor/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link id="bsLtr" rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link id="bsRtl" rel="stylesheet" href="/vendor/bootstrap/bootstrap.rtl.min.css" disabled>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TouristDestination","name":"Union des Comores","alternateName":["Comoros","جزر القمر"],"description":"Archipel de l'océan Indien composé de quatre îles : Grande Comore, Anjouan, Mohéli et Mayotte.","touristType":["Nature","Culture","Plongée","Randonnée"],"containsPlace":[{"@type":"Place","name":"Grande Comore (Ngazidja)"},{"@type":"Place","name":"Anjouan (Ndzuwani)"},{"@type":"Place","name":"Mohéli (Mwali)"},{"@type":"Place","name":"Mayotte (Maoré)"}]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-nav" id="siteNav">
+    <nav class="navbar navbar-expand-xl" aria-label="Navigation principale">
+      <div class="container-xxl">
+        <a class="navbar-brand brand" href="#accueil" aria-label="Discover Comoros">
+          <span id="logoMark"></span>
+          <span class="brand-text">Discover <strong>Comoros</strong></span>
+        </a>
+        <div class="nav-tools order-xl-3">
+          <button class="icon-btn" id="searchOpen" type="button" data-i18n-aria="nav.search" aria-label="Rechercher"><span data-icon="search"></span></button>
+          <div class="lang-switch" role="group" data-i18n-aria="nav.lang" aria-label="Langue">
+            <button type="button" data-lang="fr" lang="fr">FR</button>
+            <button type="button" data-lang="en" lang="en">EN</button>
+            <button type="button" data-lang="ar" lang="ar">AR</button>
+          </div>
+          <a class="btn btn-gold d-none d-md-inline-flex" href="#iles" data-i18n="nav.explore">Explorer</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" data-i18n-aria="nav.menu" aria-label="Menu">
+            <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse order-xl-2" id="navMenu">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="#accueil" data-i18n="nav.home">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="#bienvenue" data-i18n="nav.discover">Découvrir</a></li>
+            <li class="nav-item"><a class="nav-link" href="#iles" data-i18n="nav.islands">Nos îles</a></li>
+            <li class="nav-item"><a class="nav-link" href="#culture" data-i18n="nav.culture">Culture</a></li>
+            <li class="nav-item"><a class="nav-link" href="#gastronomie" data-i18n="nav.food">Gastronomie</a></li>
+            <li class="nav-item"><a class="nav-link" href="#histoire" data-i18n="nav.history">Histoire</a></li>
+            <li class="nav-item"><a class="nav-link" href="#tourisme" data-i18n="nav.tourism">Tourisme</a></li>
+            <li class="nav-item"><a class="nav-link" href="#economie" data-i18n="nav.economy">Économie</a></li>
+            <li class="nav-item"><a class="nav-link" href="#galerie" data-i18n="nav.gallery">Galerie</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="accueil" aria-labelledby="heroTitle">
+      <div class="hero-layers" aria-hidden="true">
+        <div class="hero-layer" data-speed="0.04" id="heroSky"></div>
+        <div class="hero-layer" data-speed="0.10" id="heroFar"></div>
+        <div class="hero-layer" data-speed="0.18" id="heroSea"></div>
+        <div class="hero-layer" data-speed="0.30" id="heroFore"></div>
+        <div id="heroMedia"></div>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container-xxl hero-inner">
+        <p class="hero-flag" aria-hidden="true"><span></span><span></span><span></span><span></span></p>
+        <h1 id="heroTitle" class="hero-title" data-i18n="hero.title">COMORES, L’ÉCLAT DE L’OCÉAN INDIEN</h1>
+        <p class="hero-sub" data-i18n="hero.subtitle">Un archipel d’exception, entre nature préservée, traditions vivantes et hospitalité légendaire.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-lg" href="#iles" data-i18n="hero.cta1">Explorer les Comores</a>
+          <a class="btn btn-ghost btn-lg" href="#histoire" data-i18n="hero.cta2">Découvrir notre patrimoine</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#bienvenue" data-i18n-aria="hero.scroll" aria-label="Défiler vers le bas"><span></span></a>
+    </section>
+
+    <!-- ============ 2. BIENVENUE ============ -->
+    <section class="section" id="bienvenue" aria-labelledby="welcomeTitle">
+      <div class="container-xxl">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6 reveal">
+            <p class="eyebrow" data-i18n="welcome.eyebrow">Bienvenue</p>
+            <h2 id="welcomeTitle" class="section-title" data-i18n="welcome.title">Bienvenue aux Comores</h2>
+            <p class="lead-text" data-i18n="welcome.p1"></p>
+            <p data-i18n="welcome.p2"></p>
+            <p data-i18n="welcome.p3"></p>
+          </div>
+          <div class="col-lg-6 reveal">
+            <figure class="locator">
+              <div id="locatorMap" class="map-box" role="img" data-i18n-aria="welcome.map" aria-label="Situation de l’archipel dans l’océan Indien"></div>
+              <figcaption data-i18n="welcome.map">Situation de l’archipel dans l’océan Indien</figcaption>
+            </figure>
+          </div>
+        </div>
+        <h3 class="visually-hidden" data-i18n="welcome.figures">Les Comores en chiffres</h3>
+        <div class="facts" id="facts" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. NOS QUATRE ÎLES ============ -->
+    <section class="section section-tint" id="iles" aria-labelledby="islandsTitle">
+      <div class="container-xxl">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="islands.eyebrow">L’archipel</p>
+          <h2 id="islandsTitle" class="section-title" data-i18n="islands.title">Nos quatre îles</h2>
+          <p class="section-intro" data-i18n="islands.intro"></p>
+        </header>
+        <div class="island-grid" id="islandCards"><p class="loading" data-i18n="loading">Chargement…</p></div>
+
+        <div class="map-wrap reveal">
+          <div class="map-head">
+            <h3 class="h4 m-0" data-i18n="islands.map">Carte interactive des îles</h3>
+            <p class="m-0 small text-muted-dc" data-i18n="islands.mapHint"></p>
+          </div>
+          <div id="islandMap" class="map-box map-big" role="region" data-i18n-aria="islands.map" aria-label="Carte interactive des îles"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. MERVEILLES NATURELLES ============ -->
+    <section class="section" id="merveilles" aria-labelledby="wondersTitle">
+      <div class="container-xxl">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="wonders.eyebrow">Nature</p>
+          <h2 id="wondersTitle" class="section-title" data-i18n="wonders.title">Les merveilles naturelles</h2>
+          <p class="section-intro" data-i18n="wonders.intro"></p>
+        </header>
+        <div class="chips" id="wondersFilters" role="group" aria-label="Filtres"></div>
+        <div class="tile-grid" id="wonders"></div>
+      </div>
+    </section>
+
+    <!-- ============ 5. CULTURE ============ -->
+    <section class="section section-dark" id="culture" aria-labelledby="cultureTitle">
+      <div class="container-xxl">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="culture.eyebrow">Traditions</p>
+          <h2 id="cultureTitle" class="section-title" data-i18n="culture.title">Culture et traditions</h2>
+          <p class="section-intro" data-i18n="culture.intro"></p>
+        </header>
+        <div class="culture-grid" id="cultureGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 6. GASTRONOMIE ============ -->
+    <section class="section" id="gastronomie" aria-labelledby="foodTitle">
+      <div class="container-xxl">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="food.eyebrow">Saveurs</p>
+          <h2 id="foodTitle" class="section-title" data-i18n="food.title">Gastronomie comorienne</h2>
+          <p class="section-intro" data-i18n="food.intro"></p>
+        </header>
+        <div class="dish-grid" id="dishGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 7. HISTOIRE ============ -->
+    <section class="section section-tint" id="histoire" aria-labelledby="historyTitle">
+      <div class="container-xxl">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="history.eyebrow">Mémoire</p>
+          <h2 id="historyTitle" class="section-title" data-i18n="history.title">Histoire et patrimoine</h2>
+          <p class="section-intro" data-i18n="history.intro"></p>
+        </header>
+        <div class="timeline reveal" id="timeline"></div>
+        <div class="row g-4 mt-4" id="historyExtra"></div>
+      </div>
+    </section>
+
+    <!-- ============ 8. TOURISME ============ -->
+    <section class="section" id="tourisme" aria-labelledby="tourismTitle">
+      <div class="container-xxl">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="tourism.eyebrow">Voyager</p>
+          <h2 id="tourismTitle" class="section-title" data-i18n="tourism.title">Tourisme et expériences</h2>
+          <p class="section-intro" data-i18n="tourism.intro"></p>
+        </header>
+        <div class="xp-grid" id="experiences"></div>
+        <div class="itineraries reveal">
+          <h3 class="h3" data-i18n="tourism.itineraries">Suggestions d’itinéraires</h3>
+          <div class="tabs" id="itineraryTabs" role="tablist"></div>
+          <div class="itinerary-panel" id="itineraryPanel" role="tabpanel" tabindex="0"></div>
+          <p class="small text-muted-dc mt-3" data-i18n="tourism.note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. ÉCONOMIE ============ -->
+    <section class="section section-dark" id="economie" aria-labelledby="economyTitle">
+      <div class="container-xxl">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="economy.eyebrow">Opportunités</p>
+          <h2 id="economyTitle" class="section-title" data-i18n="economy.title">Économie et opportunités</h2>
+          <p class="section-intro" data-i18n="economy.intro"></p>
+        </header>
+        <div class="eco-grid" id="economyGrid"></div>
+        <div class="invest reveal" id="investBox"></div>
+      </div>
+    </section>
+
+    <!-- ============ 10. GALERIE ============ -->
+    <section class="section" id="galerie" aria-labelledby="galleryTitle">
+      <div class="container-xxl">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="gallery.eyebrow">Images</p>
+          <h2 id="galleryTitle" class="section-title" data-i18n="gallery.title">Galerie photo et vidéo</h2>
+          <p class="section-intro" data-i18n="gallery.intro"></p>
+        </header>
+        <div class="chips" id="mediaFilters" role="group" aria-label="Filtres"></div>
+        <div class="tile-grid tile-grid-wide" id="mediaGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 11. IDENTITÉ NATIONALE ============ -->
+    <section class="section section-tint" id="identite" aria-labelledby="identityTitle">
+      <div class="container-xxl">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="identity.eyebrow">Symboles</p>
+          <h2 id="identityTitle" class="section-title" data-i18n="identity.title">Notre identité nationale</h2>
+          <p class="section-intro" data-i18n="identity.intro"></p>
+        </header>
+        <div class="identity-grid" id="identityGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 12. TÉMOIGNAGES ============ -->
+    <section class="section" id="temoignages" aria-labelledby="testiTitle">
+      <div class="container-xxl">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="testi.eyebrow">Communauté</p>
+          <h2 id="testiTitle" class="section-title" data-i18n="testi.title">Témoignages et communauté</h2>
+          <p class="section-intro" data-i18n="testi.intro"></p>
+        </header>
+        <div class="row g-5">
+          <div class="col-lg-7"><div class="testi-list" id="testiList" aria-live="polite"></div></div>
+          <div class="col-lg-5">
+            <form class="card-form reveal" id="testiForm" novalidate>
+              <h3 class="h4" data-i18n="testi.form">Partager mon témoignage</h3>
+              <label class="field"><span data-i18n="testi.name">Votre nom</span>
+                <input type="text" name="name" maxlength="80" required autocomplete="name"></label>
+              <label class="field"><span data-i18n="testi.origin">Votre origine</span>
+                <input type="text" name="origin" maxlength="80" autocomplete="off"></label>
+              <label class="field"><span data-i18n="testi.message">Votre témoignage</span>
+                <textarea name="message" rows="5" minlength="10" maxlength="1000" required></textarea></label>
+              <label class="field"><span data-i18n="testi.photo">Photo</span>
+                <input type="file" name="photo" accept="image/jpeg,image/png,image/gif,image/webp"></label>
+              <img id="testiPreview" class="photo-preview" alt="" hidden>
+              <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <p class="small text-muted-dc" data-i18n="testi.rules"></p>
+              <button class="btn btn-gold" type="submit" data-i18n="testi.send">Envoyer mon témoignage</button>
+              <p class="form-status" id="testiStatus" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 13. APPEL À LA DÉCOUVERTE ============ -->
+    <section class="cta" id="decouverte" aria-labelledby="ctaTitle">
+      <div class="cta-art" id="ctaArt" aria-hidden="true"></div>
+      <div class="container-xxl cta-inner reveal">
+        <h2 id="ctaTitle" class="cta-title" data-i18n="cta.title">LES COMORES NE SE RACONTENT PAS SEULEMENT. ELLES SE DÉCOUVRENT.</h2>
+        <p class="cta-text" data-i18n="cta.text"></p>
+        <a class="btn btn-gold btn-lg" href="#contact" id="ctaButton" data-i18n="cta.button">Préparer mon voyage</a>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contactTitle">
+      <div class="container-xxl">
+        <div class="row g-5">
+          <div class="col-lg-5 reveal">
+            <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+            <h2 id="contactTitle" class="section-title" data-i18n="contact.title">Une question, un projet, un voyage ?</h2>
+            <p class="section-intro" data-i18n="contact.intro"></p>
+            <p class="share-label" data-i18n="contact.share">Partager ce site</p>
+            <div class="share" id="shareLinks"></div>
+          </div>
+          <div class="col-lg-7">
+            <form class="card-form reveal" id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="field"><span data-i18n="contact.name">Nom</span>
+                  <input type="text" name="name" maxlength="100" required autocomplete="name"></label></div>
+                <div class="col-md-6"><label class="field"><span data-i18n="contact.email">Adresse e-mail</span>
+                  <input type="email" name="email" maxlength="160" required autocomplete="email"></label></div>
+              </div>
+              <label class="field"><span data-i18n="contact.subject">Sujet</span>
+                <input type="text" name="subject" maxlength="160" required></label>
+              <label class="field"><span data-i18n="contact.message">Message</span>
+                <textarea name="message" rows="6" minlength="10" maxlength="4000" required></textarea></label>
+              <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <button class="btn btn-gold" type="submit" data-i18n="contact.send">Envoyer le message</button>
+              <p class="form-status" id="contactStatus" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="site-footer">
+    <div class="container-xxl">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <a class="brand brand-footer" href="#accueil"><span id="logoMarkFooter"></span><span class="brand-text">Discover <strong>Comoros</strong></span></a>
+          <p class="mt-3 mb-0" data-i18n="footer.tagline">La vitrine numérique de l’archipel des Comores.</p>
+        </div>
+        <div class="col-md-7"><p class="small mb-2" data-i18n="footer.disclaimer"></p>
+          <p class="small mb-0"><span data-i18n="footer.map"></span></p></div>
+      </div>
+      <p class="small footer-bottom">© <span id="year"></span> Discover Comoros — <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" data-i18n-aria="top" aria-label="Retour en haut" hidden><span data-icon="up"></span></button>
+
+  <!-- ============ FENÊTRE DÉTAIL D'UNE ÎLE ============ -->
+  <div class="modal fade" id="islandModal" tabindex="-1" aria-labelledby="islandModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content island-modal"><div id="islandModalBody"></div></div>
+    </div>
+  </div>
+
+  <!-- ============ VISIONNEUSE (galeries) ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galerie" hidden>
+    <button class="lb-btn lb-close" type="button" id="lbClose" data-i18n-aria="close" aria-label="Fermer"><span data-icon="close"></span></button>
+    <button class="lb-btn lb-prev" type="button" id="lbPrev" data-i18n-aria="gallery.prev" aria-label="Image précédente"><span data-icon="chevron"></span></button>
+    <figure class="lb-figure"><div class="lb-stage" id="lbStage"></div><figcaption id="lbCaption"></figcaption></figure>
+    <button class="lb-btn lb-next" type="button" id="lbNext" data-i18n-aria="gallery.next" aria-label="Image suivante"><span data-icon="chevron"></span></button>
+  </div>
+
+  <!-- ============ RECHERCHE ============ -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" data-i18n-aria="nav.search" aria-label="Rechercher" hidden>
+    <div class="search-box">
+      <div class="search-row">
+        <span data-icon="search"></span>
+        <input type="search" id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="Rechercher…" autocomplete="off">
+        <button class="icon-btn" type="button" id="searchClose" data-i18n-aria="close" aria-label="Fermer"><span data-icon="close"></span></button>
+      </div>
+      <ul class="search-results" id="searchResults" aria-live="polite"></ul>
+    </div>
+  </div>
+
+  <noscript><p class="noscript">Ce site nécessite JavaScript pour afficher son contenu. / This site needs JavaScript to display its content.</p></noscript>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/art.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
