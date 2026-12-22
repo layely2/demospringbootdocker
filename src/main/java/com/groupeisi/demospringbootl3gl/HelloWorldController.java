@@ -2,6 +2,7 @@ package com.groupeisi.demospringbootl3gl;
 
 import java.io.IOException;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.Map;
 import java.util.Set;
 
@@ -22,11 +23,13 @@ public class HelloWorldController {
     private static final String HTML_UTF8 = "text/html;charset=UTF-8";
     private static final int MAX_NAME_LENGTH = 80;
     private static final int MAX_DESCRIPTION_LENGTH = 500;
+    private static final int MAX_URL_LENGTH = 200;
     private static final Set<String> ALLOWED_PHOTO_TYPES = Set.of("image/jpeg", "image/png", "image/gif", "image/webp");
 
     private static final Map<String, String> ERROR_MESSAGES = Map.of(
             "name", "Le nom est obligatoire (" + MAX_NAME_LENGTH + " caractères maximum).",
             "description", "La description ne doit pas dépasser " + MAX_DESCRIPTION_LENGTH + " caractères.",
+            "link", "Le lien de ta page personnelle n'est pas valide (adresse http(s) de " + MAX_URL_LENGTH + " caractères maximum).",
             "photo", "Ajoutez une photo au format JPG, PNG, GIF ou WebP (5 Mo maximum).");
 
     private static final String HELLO_PAGE = """
@@ -35,139 +38,36 @@ public class HelloWorldController {
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <meta name="description" content="Groupe ISI - Licence 3 Génie Logiciel : découvrez notre classe et notre communauté.">
                 <title>Groupe ISI - L3GL</title>
-                <style>
-                    * { box-sizing: border-box; margin: 0; padding: 0; }
-                    body {
-                        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-                        background: #f4f6fb;
-                        color: #1f2937;
-                        line-height: 1.6;
-                    }
-                    header {
-                        background: linear-gradient(135deg, #0b3d91, #1565c0);
-                        color: #fff;
-                        text-align: center;
-                        padding: 64px 16px 56px;
-                    }
-                    header .badge {
-                        display: inline-block;
-                        background: rgba(255, 255, 255, 0.15);
-                        border: 1px solid rgba(255, 255, 255, 0.35);
-                        border-radius: 999px;
-                        padding: 4px 14px;
-                        font-size: 0.85rem;
-                        letter-spacing: 0.05em;
-                        margin-bottom: 16px;
-                    }
-                    header h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 8px; }
-                    header p { font-size: 1.15rem; opacity: 0.9; }
-                    main { max-width: 960px; margin: -32px auto 48px; padding: 0 16px; }
-                    .card {
-                        background: #fff;
-                        border-radius: 12px;
-                        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-                        padding: 28px;
-                        margin-bottom: 24px;
-                    }
-                    .card h2 { color: #0b3d91; font-size: 1.35rem; margin-bottom: 12px; }
-                    .grid {
-                        display: grid;
-                        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                        gap: 16px;
-                    }
-                    .tile {
-                        background: #eef3fc;
-                        border-left: 4px solid #1565c0;
-                        border-radius: 8px;
-                        padding: 16px;
-                    }
-                    .tile h3 { font-size: 1rem; margin-bottom: 4px; color: #0b3d91; }
-                    .tile p { font-size: 0.92rem; color: #475569; }
-                    ul.values { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
-                    ul.values li {
-                        background: #0b3d91;
-                        color: #fff;
-                        border-radius: 999px;
-                        padding: 6px 16px;
-                        font-size: 0.9rem;
-                    }
-                    .students {
-                        display: grid;
-                        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-                        gap: 16px;
-                        margin-bottom: 24px;
-                    }
-                    .student {
-                        background: #eef3fc;
-                        border-radius: 10px;
-                        padding: 20px 16px;
-                        text-align: center;
-                    }
-                    .student img {
-                        width: 112px;
-                        height: 112px;
-                        border-radius: 50%;
-                        object-fit: cover;
-                        border: 3px solid #1565c0;
-                        margin-bottom: 10px;
-                    }
-                    .student h3 { color: #0b3d91; font-size: 1.05rem; margin-bottom: 4px; overflow-wrap: anywhere; }
-                    .student p { font-size: 0.9rem; color: #475569; white-space: pre-line; overflow-wrap: anywhere; }
-                    .empty { color: #64748b; font-style: italic; margin-bottom: 24px; }
-                    .alert {
-                        background: #fdecec;
-                        color: #b42318;
-                        border: 1px solid #f5c2c0;
-                        border-radius: 8px;
-                        padding: 10px 14px;
-                        margin-bottom: 16px;
-                    }
-                    .student-form {
-                        border-top: 1px solid #e2e8f0;
-                        padding-top: 20px;
-                        display: grid;
-                        gap: 14px;
-                    }
-                    .student-form h3 { color: #0b3d91; font-size: 1.1rem; }
-                    .student-form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
-                    .student-form input[type="text"],
-                    .student-form textarea {
-                        font: inherit;
-                        font-weight: 400;
-                        border: 1px solid #cbd5e1;
-                        border-radius: 8px;
-                        padding: 10px 12px;
-                        width: 100%;
-                    }
-                    .student-form textarea { min-height: 100px; resize: vertical; }
-                    .student-form input:focus,
-                    .student-form textarea:focus { outline: 2px solid #1565c0; border-color: transparent; }
-                    .student-form button {
-                        justify-self: start;
-                        background: #0b3d91;
-                        color: #fff;
-                        border: none;
-                        border-radius: 8px;
-                        padding: 10px 22px;
-                        font: inherit;
-                        font-weight: 600;
-                        cursor: pointer;
-                    }
-                    .student-form button:hover { background: #1565c0; }
-                    footer { text-align: center; color: #64748b; font-size: 0.85rem; padding-bottom: 32px; }
-                </style>
+                <link rel="stylesheet" href="/css/style.css">
             </head>
             <body>
-                <header>
+                <div class="topbar">
+                    <div class="topbar-inner">
+                        <a class="brand" href="#top">Groupe ISI <span>&middot;</span> L3GL</a>
+                        <nav aria-label="Navigation principale">
+                            <a href="#about">&Agrave; propos</a>
+                            <a href="#learning">Formation</a>
+                            <a href="#values">Valeurs</a>
+                            <a href="#community">Our Community</a>
+                        </nav>
+                    </div>
+                </div>
+
+                <header class="hero" id="top">
                     <span class="badge">Groupe ISI &middot; Dakar</span>
                     <h1>Hello la super classe L3GL !</h1>
-                    <p>Licence 3 &ndash; G&eacute;nie Logiciel</p>
+                    <p class="lead">Licence 3 &ndash; G&eacute;nie Logiciel. Une promotion passionn&eacute;e, des projets concrets, une communaut&eacute; soud&eacute;e.</p>
+                    <div class="cta">
+                        <a class="btn btn-primary" href="#community">Rejoindre la communaut&eacute;</a>
+                        <a class="btn btn-ghost" href="#learning">D&eacute;couvrir la formation</a>
+                    </div>
                 </header>
 
                 <main>
-                    <section class="card">
-                        <h2>Qui sommes-nous ?</h2>
+                    <section class="card" id="about">
+                        <div class="section-title"><h2>Qui sommes-nous ?</h2></div>
                         <p>
                             La classe <strong>L3GL</strong> du <strong>Groupe ISI</strong> (Institut Sup&eacute;rieur
                             d'Informatique) r&eacute;unit les &eacute;tudiants de troisi&egrave;me ann&eacute;e de Licence
@@ -177,38 +77,44 @@ public class HelloWorldController {
                         </p>
                     </section>
 
-                    <section class="card">
-                        <h2>Ce que nous apprenons</h2>
+                    <section class="card" id="learning">
+                        <div class="section-title"><h2>Ce que nous apprenons</h2></div>
                         <div class="grid">
                             <div class="tile">
+                                <div class="icon" aria-hidden="true">&#9749;</div>
                                 <h3>D&eacute;veloppement Java</h3>
                                 <p>Programmation orient&eacute;e objet et applications Spring Boot.</p>
                             </div>
                             <div class="tile">
+                                <div class="icon" aria-hidden="true">&#128208;</div>
                                 <h3>Conception logicielle</h3>
                                 <p>UML, design patterns et architecture des applications.</p>
                             </div>
                             <div class="tile">
+                                <div class="icon" aria-hidden="true">&#128451;</div>
                                 <h3>Bases de donn&eacute;es</h3>
                                 <p>Mod&eacute;lisation, SQL et persistance des donn&eacute;es.</p>
                             </div>
                             <div class="tile">
+                                <div class="icon" aria-hidden="true">&#127760;</div>
                                 <h3>Web &amp; API</h3>
                                 <p>Services REST, HTTP et d&eacute;veloppement web.</p>
                             </div>
                             <div class="tile">
+                                <div class="icon" aria-hidden="true">&#128051;</div>
                                 <h3>DevOps</h3>
                                 <p>Git, Docker et d&eacute;ploiement des applications.</p>
                             </div>
                             <div class="tile">
+                                <div class="icon" aria-hidden="true">&#128202;</div>
                                 <h3>Gestion de projet</h3>
                                 <p>M&eacute;thodes agiles et travail en &eacute;quipe.</p>
                             </div>
                         </div>
                     </section>
 
-                    <section class="card">
-                        <h2>Nos valeurs</h2>
+                    <section class="card" id="values">
+                        <div class="section-title"><h2>Nos valeurs</h2></div>
                         <ul class="values">
                             <li>Rigueur</li>
                             <li>Curiosit&eacute;</li>
@@ -218,16 +124,24 @@ public class HelloWorldController {
                         </ul>
                     </section>
 
-                    <section class="card" id="about-us">
-                        <h2>About us</h2>
+                    <section class="card" id="community">
+                        <div class="section-title"><h2>Our Community</h2></div>
+                        <p class="subtitle">Les &eacute;tudiants de la promotion se pr&eacute;sentent et partagent leur page personnelle.</p>
                         {{ERROR}}
                         {{STUDENTS}}
                         <form class="student-form" method="post" action="/hello/students" enctype="multipart/form-data">
                             <h3>Ajoute ta pr&eacute;sentation</h3>
-                            <label>
-                                Pr&eacute;nom et nom
-                                <input type="text" name="name" maxlength="80" required>
-                            </label>
+                            <div class="form-row">
+                                <label>
+                                    Pr&eacute;nom et nom
+                                    <input type="text" name="name" maxlength="80" autocomplete="name" required>
+                                </label>
+                                <label>
+                                    <span>Ta page personnelle <small>(optionnel)</small></span>
+                                    <input type="text" name="personalUrl" maxlength="200" inputmode="url"
+                                           placeholder="https://mon-portfolio.com" autocomplete="url">
+                                </label>
+                            </div>
                             <label>
                                 Description
                                 <textarea name="description" maxlength="500"
@@ -237,7 +151,7 @@ public class HelloWorldController {
                                 Photo (JPG, PNG, GIF ou WebP &middot; 5 Mo max)
                                 <input type="file" name="photo" accept="image/jpeg,image/png,image/gif,image/webp" required>
                             </label>
-                            <button type="submit">Publier</button>
+                            <button class="btn btn-solid" type="submit">Publier</button>
                         </form>
                     </section>
                 </main>
@@ -267,22 +181,27 @@ public class HelloWorldController {
     @PostMapping("/hello/students")
     public ResponseEntity<Void> addStudent(@RequestParam(defaultValue = "") String name,
                                            @RequestParam(defaultValue = "") String description,
+                                           @RequestParam(defaultValue = "") String personalUrl,
                                            @RequestParam(required = false) MultipartFile photo) throws IOException {
 
         name = name.strip();
         description = description.strip();
+        String link = normalizeUrl(personalUrl);
         if (name.isEmpty() || name.length() > MAX_NAME_LENGTH) {
-            return redirectTo("/hello?error=name#about-us");
+            return redirectTo("/hello?error=name#community");
         }
         if (description.length() > MAX_DESCRIPTION_LENGTH) {
-            return redirectTo("/hello?error=description#about-us");
+            return redirectTo("/hello?error=description#community");
+        }
+        if (link == null) {
+            return redirectTo("/hello?error=link#community");
         }
         if (photo == null || photo.isEmpty() || !ALLOWED_PHOTO_TYPES.contains(photo.getContentType())) {
-            return redirectTo("/hello?error=photo#about-us");
+            return redirectTo("/hello?error=photo#community");
         }
 
-        studentService.add(name, description, photo.getBytes(), photo.getContentType());
-        return redirectTo("/hello#about-us");
+        studentService.add(name, description, link, photo.getBytes(), photo.getContentType());
+        return redirectTo("/hello#community");
     }
 
     @GetMapping("/hello/students/{id}/photo")
@@ -313,10 +232,38 @@ public class HelloWorldController {
             html.append("<div class=\"student\">")
                     .append("<img src=\"/hello/students/").append(student.id()).append("/photo\" alt=\"Photo de ").append(name).append("\">")
                     .append("<h3>").append(name).append("</h3>")
-                    .append("<p>").append(HtmlUtils.htmlEscape(student.description())).append("</p>")
-                    .append("</div>");
+                    .append("<p>").append(HtmlUtils.htmlEscape(student.description())).append("</p>");
+            if (!student.personalUrl().isEmpty()) {
+                html.append("<a class=\"btn btn-solid\" href=\"").append(HtmlUtils.htmlEscape(student.personalUrl()))
+                        .append("\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Visiter ma page &#8599;</a>");
+            }
+            html.append("</div>");
         }
         return html.append("</div>").toString();
+    }
+
+    /**
+     * Returns the cleaned-up link: empty when none was given, null when it is invalid.
+     * Only http(s) links are accepted, so a "javascript:" link can never be rendered.
+     */
+    private String normalizeUrl(String raw) {
+        String url = raw.strip();
+        if (url.isEmpty()) {
+            return "";
+        }
+        if (!url.contains("://")) {
+            url = "https://" + url;
+        }
+        if (url.length() > MAX_URL_LENGTH) {
+            return null;
+        }
+        try {
+            URI uri = new URI(url);
+            boolean webScheme = "http".equalsIgnoreCase(uri.getScheme()) || "https".equalsIgnoreCase(uri.getScheme());
+            return webScheme && uri.getHost() != null ? url : null;
+        } catch (URISyntaxException e) {
+            return null;
+        }
     }
 
     private ResponseEntity<Void> redirectTo(String location) {

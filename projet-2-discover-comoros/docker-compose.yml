@@ -1,0 +1,43 @@
+# Discover Comoros : application Spring Boot + base PostgreSQL.
+# Démarrage :  docker compose up --build        Arrêt :  docker compose down
+# Les valeurs viennent du fichier .env (copiez .env.example en .env et changez les mots de passe).
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-discover}
+      POSTGRES_USER: ${DB_USER:-discover}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me-db-password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Pas de « ports » : la base n'est joignable que par l'application, pas depuis l'extérieur.
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8090}:8090"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-discover}
+      DB_USER: ${DB_USER:-discover}
+      DB_PASSWORD: ${DB_PASSWORD:-change-me-db-password}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      # Photos et vidéos réelles : déposez-les dans ./media (voir README), sans reconstruire l'image.
+      - ./media:/data/media:ro
+
+volumes:
+  pgdata:
