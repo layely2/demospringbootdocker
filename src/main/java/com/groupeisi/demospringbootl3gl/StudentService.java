@@ -16,8 +16,8 @@ public class StudentService {
     private final List<Student> students = new CopyOnWriteArrayList<>();
     private final AtomicLong nextId = new AtomicLong(1);
 
-    public Student add(String name, String description, byte[] photo, String photoContentType) {
-        Student student = new Student(nextId.getAndIncrement(), name, description, photo, photoContentType);
+    public Student add(String name, String description, String personalUrl, byte[] photo, String photoContentType) {
+        Student student = new Student(nextId.getAndIncrement(), name, description, personalUrl, photo, photoContentType);
         students.add(student);
         return student;
     }
